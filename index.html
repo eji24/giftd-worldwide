@@ -110,8 +110,7 @@ img{display:block}
 .hero-fallback{position:absolute;inset:0;z-index:0;
   background:linear-gradient(150deg,#2A2C2E 0%,#141517 45%,#0A0A0B 100%);
   transition:filter .1s linear;will-change:transform,filter}
-.hero-fallback::after{content:'';position:absolute;inset:0;
-  background:radial-gradient(ellipse 70% 60% at 72% 55%,rgba(236,232,224,.10),transparent 65%)}
+.hero-fallback::after{display:none}
 .hero-scrim{position:absolute;inset:0;z-index:1;
   background:linear-gradient(90deg,rgba(10,10,11,.72) 0%,rgba(10,10,11,.35) 42%,transparent 72%)}
 .hero-darken{position:absolute;inset:0;z-index:1;background:#000;opacity:0;
