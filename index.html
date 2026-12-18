@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GIFTD® Worldwide — Rare By Nature. | Got It From The Dirt</title>
+<meta property="og:image" content="https://giftdworldwide.com/share.jpg">
 <meta name="description" content="GIFTD® Worldwide — a clothing brand built on the belief that what makes you rare had to be excavated. Collection 04. Got It From The Dirt.">
 <meta name="keywords" content="GIFTD, GIFTD Worldwide, Got It From The Dirt, streetwear, clothing brand, Collection 04, hoodie, cargo pant, tee, leather cap">
 <meta name="author" content="GIFTD Worldwide">
@@ -503,7 +504,7 @@ body.cart .drw{transform:none}
   <div class="di" id="cItems"><p class="empty">Empty.</p></div>
   <div class="df">
     <div class="dt"><span>Total</span><span id="cTotal">$0</span></div>
-    <button class="cko" id="cko">Checkout</button>
+    <button class="cko" id="cko">Order by email</button>
   </div>
 </aside>
 
@@ -703,7 +704,9 @@ document.getElementById('ov').addEventListener('click',closeC);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeC();});
 document.getElementById('cko').addEventListener('click',()=>{
   if(!cart.length)return;
-  alert('Checkout is not connected yet — hook this up to Stripe or a Shopify Buy Button.');
+  const lines=cart.map(id=>{const p=PRODUCTS.find(x=>x.id===id);return (p.name||p.title||id)+(p.shade?' — '+p.shade:'')+'  $'+p.price;});
+  const total=cart.reduce((s,id)=>s+PRODUCTS.find(x=>x.id===id).price,0);
+  location.href='mailto:info@giftdworldwide.com?subject='+encodeURIComponent('GIFTD order')+'&body='+encodeURIComponent('I want to order:\n\n'+lines.join('\n')+'\n\nTotal: $'+total+'\n\nSize:\nName:\nShipping address:\n');
 });
 
 /* ---- nav + reveals ---- */
